@@ -487,26 +487,66 @@
   }
 
   async function fetchWikiQuery(lang, query) {
-    const params = new URLSearchParams({
+    const searchParams = new URLSearchParams({
       action:"query",
       generator:"search",
       gsrsearch:query,
       gsrnamespace:"0",
-      gsrlimit:"500",
-      prop:"extracts|info",
-      exintro:"1",
-      explaintext:"1",
-      exchars:"650",
+      gsrlimit:"100",
+      prop:"info",
       inprop:"url",
       format:"json",
       formatversion:"2",
       origin:"*"
     });
-    const response = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + params.toString(), {headers:{Accept:"application/json"}});
-    if (!response.ok) throw new Error("Wikimedia HTTP " + response.status);
-    const payload = await response.json();
-    const pages = payload && payload.query && payload.query.pages;
-    return Array.isArray(pages) ? pages : (pages ? Object.values(pages) : []);
+    const searchResponse = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + searchParams.toString(), {headers:{Accept:"application/json"}});
+    if (!searchResponse.ok) throw new Error("Wikimedia search HTTP " + searchResponse.status);
+    const searchPayload = await searchResponse.json();
+    const rawPages = searchPayload && searchPayload.query && searchPayload.query.pages;
+    const pages = Array.isArray(rawPages) ? rawPages : (rawPages ? Object.values(rawPages) : []);
+    const details = new Map();
+    const batches = [];
+    for (let i=0;i<pages.length;i+=20) batches.push(pages.slice(i,i+20));
+
+    for (let i=0;i<batches.length;i+=5) {
+      const currentBatches = batches.slice(i,i+5);
+      const results = await Promise.all(currentBatches.map(async batch => {
+        const params = new URLSearchParams({
+          action:"query",
+          pageids:batch.map(page => page.pageid).join("|"),
+          prop:"extracts",
+          exintro:"1",
+          explaintext:"1",
+          exchars:"650",
+          format:"json",
+          formatversion:"2",
+          origin:"*"
+        });
+        const response = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + params.toString(), {headers:{Accept:"application/json"}});
+        if (!response.ok) throw new Error("Wikimedia extracts HTTP " + response.status);
+        const payload = await response.json();
+        const rows = payload && payload.query && payload.query.pages;
+        return Array.isArray(rows) ? rows : (rows ? Object.values(rows) : []);
+      }));
+      results.flat().forEach(page => details.set(page.pageid,page));
+    }
+
+    return pages.map(page => ({...page,...(details.get(page.pageid) || {})}));
+  }
+
+  function isRelevantWiki(item, kind) {
+    const normalizeText = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const title = normalizeText(item.title);
+    const body = normalizeText(item.extract);
+    const combined = title + " " + body;
+    const expressions = kind === "history"
+      ? /\b(islam|muslim|muhammad|mohammed|caliph|califat|calife|umayyad|abbasid|fatimid|ottoman|seljuk|mamluk|sultan|mosque|masjid|hijra|hegira|medina|mecca|arab|quran|coran|hadith|prophet|sunni|shia|chiite|sufi|soufi|islamique|musulman|musulmane|musulmans|mamelouk|dynastie|madhhab)\b/g
+      : /\b(islam|muslim|quran|coran|surah|sourate|hadith|sunnah|sunna|prayer|salat|salah|namaz|fasting|ramadan|zakat|hajj|pilgrimage|fiqh|sharia|charia|jurisprud|tafsir|tajwid|aqidah|creed|theology|theologie|ethic|ethique|islamique|musulman|musulmane|musulmans|wudu|ablution|imam|madhhab|hanafi|maliki|shafii|hanbali)\b/g;
+    const titleExpression = kind === "history"
+      ? /\b(islam|muslim|muhammad|mohammed|caliph|califat|umayyad|abbasid|fatimid|ottoman|seljuk|mamluk|sultan|mosque|masjid|hijra|medina|mecca|islamique|musulman|mamelouk|dynastie)\b/
+      : /\b(islam|quran|coran|hadith|sunnah|fiqh|sharia|charia|prayer|salat|ramadan|zakat|hajj|tafsir|tajwid|aqidah|imam|hanafi|maliki|shafii|hanbali|ethique|theologie)\b/;
+    const matches = combined.match(expressions) || [];
+    return titleExpression.test(title) || matches.length >= 2;
   }
 
   async function fetchWikiLibrary(kind, lang, requestId) {
@@ -526,6 +566,7 @@
             const extract = safe(page.extract).replace(/\s+/g," ").trim();
             if (!page.pageid || !safe(page.title) || extract.length < 65) return;
             if (/\(disambiguation\)|may refer to/i.test(page.title)) return;
+            if (!isRelevantWiki({title:page.title,extract:extract},kind)) return;
             const url = page.fullurl || ("https://" + activeLang + ".wikipedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g,"_")));
             const entry = {
               id:kind + "-" + page.pageid,
