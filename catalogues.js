@@ -8,7 +8,7 @@
 
   const MAX = 500;
   const PAGE_SIZE = 20;
-  const CACHE_KEY = "alnour_catalogues_v2";
+  const CACHE_KEY = "alnour_catalogues_v3";
   const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
   const HADITHUB = "https://hadithub.com/api/v1";
   const WIKI_LANGS = ["fr", "en", "es", "de", "pt", "tr", "id", "ur", "bn"];
@@ -573,38 +573,41 @@
     if (!indexResponse.ok) throw new Error("Islam Museum index HTTP " + indexResponse.status);
     const index = await indexResponse.json();
     const shards = Array.isArray(index.shards) ? index.shards : [];
-    const loaded = await Promise.all(shards.map(async shard => {
-      const response = await fetch("https://api.islam.museum" + shard.href,{headers:{Accept:"application/json"}});
-      if (!response.ok) throw new Error("Islam Museum shard HTTP " + response.status);
-      const payload = await response.json();
-      return Array.isArray(payload.items) ? payload.items : [];
-    }));
     if (requestId !== state.requestId) return {items:[],sourceLang:lang};
     const preferred = ["fr","en","es","de","pt","tr","id","ur","bn"].includes(lang) ? lang : "en";
     const safeEventPattern = /(massacre|assassin|assassinat|execution|exécution|tuerie|meurtre|murder|killing|battle|bataille|war\b|guerre|siege|siège|révolte|revolt|rebellion|insurrection|conquest|conquête|invasion|raid\b|campaign|expédition militaire)/i;
     const items = [];
     const seen = new Set();
-    for (const raw of loaded.flat()) {
-      if (raw.status !== "published" || !raw.id || seen.has(raw.id)) continue;
-      const title = raw.label && (raw.label[preferred] || raw.label.en || raw.label.fr);
-      const extract = raw.summary && (raw.summary[preferred] || raw.summary.en || raw.summary.fr);
-      if (!title || !extract || extract.trim().length < 70) continue;
-      if (kind === "history" && safeEventPattern.test(title + " " + extract)) continue;
-      seen.add(raw.id);
-      const [entityClass, slug] = raw.id.split("/");
-      if (!entityClass || !slug) continue;
-      items.push({
-        id:raw.id,
-        pageid:raw.id,
-        title:title,
-        extract:extract.replace(/\s*\{cite:[^}]+\}/g,"").replace(/\s+/g," ").trim().slice(0,1100),
-        url:"https://api.islam.museum/api/v1/" + entityClass + "/" + slug + ".json",
-        historyUrl:"",
-        sourceLanguage:(raw.label && raw.label[preferred] && raw.summary && raw.summary[preferred]) ? preferred : (raw.label && raw.label.en && raw.summary && raw.summary.en ? "en" : "fr"),
-        kind:kind,
-        category:(Array.isArray(raw.wings) && raw.wings[0]) || (Array.isArray(raw.regions) && raw.regions[0]) || (kind === "history" ? "history" : "knowledge")
-      });
-      if (items.length >= MAX) break;
+    for (let offset=0;offset<shards.length && items.length<MAX;offset+=4) {
+      const batch = await Promise.all(shards.slice(offset,offset+4).map(async shard => {
+        const response = await fetch("https://api.islam.museum" + shard.href,{headers:{Accept:"application/json"}});
+        if (!response.ok) throw new Error("Islam Museum shard HTTP " + response.status);
+        const payload = await response.json();
+        return Array.isArray(payload.items) ? payload.items : [];
+      }));
+      if (requestId !== state.requestId) return {items:[],sourceLang:lang};
+      for (const raw of batch.flat()) {
+        if (raw.status !== "published" || !raw.id || seen.has(raw.id)) continue;
+        const title = raw.label && (raw.label[preferred] || raw.label.en || raw.label.fr);
+        const extract = raw.summary && (raw.summary[preferred] || raw.summary.en || raw.summary.fr);
+        if (!title || !extract || extract.trim().length < 70) continue;
+        if (kind === "history" && safeEventPattern.test(title + " " + extract)) continue;
+        seen.add(raw.id);
+        const [entityClass, slug] = raw.id.split("/");
+        if (!entityClass || !slug) continue;
+        items.push({
+          id:raw.id,
+          pageid:raw.id,
+          title:title,
+          extract:extract.replace(/\s*\{cite:[^}]+\}/g,"").replace(/\s+/g," ").trim().slice(0,1100),
+          url:"https://api.islam.museum/api/v1/" + entityClass + "/" + slug + ".json",
+          historyUrl:"",
+          sourceLanguage:(raw.label && raw.label[preferred] && raw.summary && raw.summary[preferred]) ? preferred : (raw.label && raw.label.en && raw.summary && raw.summary.en ? "en" : "fr"),
+          kind:kind,
+          category:(Array.isArray(raw.wings) && raw.wings[0]) || (Array.isArray(raw.regions) && raw.regions[0]) || (kind === "history" ? "history" : "knowledge")
+        });
+        if (items.length >= MAX) break;
+      }
     }
     return {items:items,sourceLang:preferred};
   }
