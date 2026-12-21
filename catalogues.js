@@ -486,6 +486,28 @@
     }
   }
 
+  let wikiRequestQueue = Promise.resolve();
+
+  async function throttledWikiFetch(url) {
+    const previous = wikiRequestQueue;
+    let unlock;
+    wikiRequestQueue = new Promise(resolve => { unlock = resolve; });
+    await previous;
+    try {
+      for (let attempt=0;attempt<4;attempt++) {
+        await new Promise(resolve => window.setTimeout(resolve,220));
+        const response = await fetch(url,{headers:{Accept:"application/json"}});
+        if ((response.status === 429 || response.status === 503) && attempt < 3) {
+          await new Promise(resolve => window.setTimeout(resolve,1500 * Math.pow(2,attempt)));
+          continue;
+        }
+        return response;
+      }
+    } finally {
+      unlock();
+    }
+  }
+
   async function fetchWikiQuery(lang, query) {
     const searchParams = new URLSearchParams({
       action:"query",
@@ -499,8 +521,8 @@
       formatversion:"2",
       origin:"*"
     });
-    const searchResponse = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + searchParams.toString(), {headers:{Accept:"application/json"}});
-    if (!searchResponse.ok) throw new Error("Wikimedia search HTTP " + searchResponse.status);
+    const searchResponse = await throttledWikiFetch("https://" + lang + ".wikipedia.org/w/api.php?" + searchParams.toString());
+    if (!searchResponse || !searchResponse.ok) throw new Error("Wikimedia search HTTP " + (searchResponse && searchResponse.status));
     const searchPayload = await searchResponse.json();
     const rawPages = searchPayload && searchPayload.query && searchPayload.query.pages;
     const pages = Array.isArray(rawPages) ? rawPages : (rawPages ? Object.values(rawPages) : []);
@@ -508,27 +530,23 @@
     const batches = [];
     for (let i=0;i<pages.length;i+=20) batches.push(pages.slice(i,i+20));
 
-    for (let i=0;i<batches.length;i+=5) {
-      const currentBatches = batches.slice(i,i+5);
-      const results = await Promise.all(currentBatches.map(async batch => {
-        const params = new URLSearchParams({
-          action:"query",
-          pageids:batch.map(page => page.pageid).join("|"),
-          prop:"extracts",
-          exintro:"1",
-          explaintext:"1",
-          exchars:"650",
-          format:"json",
-          formatversion:"2",
-          origin:"*"
-        });
-        const response = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + params.toString(), {headers:{Accept:"application/json"}});
-        if (!response.ok) throw new Error("Wikimedia extracts HTTP " + response.status);
-        const payload = await response.json();
-        const rows = payload && payload.query && payload.query.pages;
-        return Array.isArray(rows) ? rows : (rows ? Object.values(rows) : []);
-      }));
-      results.flat().forEach(page => details.set(page.pageid,page));
+    for (const batch of batches) {
+      const params = new URLSearchParams({
+        action:"query",
+        pageids:batch.map(page => page.pageid).join("|"),
+        prop:"extracts",
+        exintro:"1",
+        explaintext:"1",
+        exchars:"650",
+        format:"json",
+        formatversion:"2",
+        origin:"*"
+      });
+      const response = await throttledWikiFetch("https://" + lang + ".wikipedia.org/w/api.php?" + params.toString());
+      if (!response || !response.ok) throw new Error("Wikimedia extracts HTTP " + (response && response.status));
+      const payload = await response.json();
+      const rows = payload && payload.query && payload.query.pages;
+      (Array.isArray(rows) ? rows : (rows ? Object.values(rows) : [])).forEach(page => details.set(page.pageid,page));
     }
 
     return pages.map(page => ({...page,...(details.get(page.pageid) || {})}));
@@ -608,6 +626,11 @@
       history.rel = "noopener noreferrer";
       links.append(history);
     }
+    const licence = el("a","","CC BY-SA 4.0");
+    licence.href = "https://creativecommons.org/licenses/by-sa/4.0/";
+    licence.target = "_blank";
+    licence.rel = "noopener noreferrer";
+    links.append(licence);
     return links;
   }
 
