@@ -1,27 +1,23 @@
-# AL NOUR — état du projet
+# AL NOUR — état de la prévisualisation
 
-## Fonctionnalités présentes dans la prévisualisation
-- Accueil responsive et identité visuelle AL NOUR.
-- Catalogue des 114 sourates via AlQuran Cloud, recherche et lecture arabe.
-- Traduction du Coran selon la langue sélectionnée (sous réserve de disponibilité de l'édition API).
-- Sélecteur de langue globale pour les textes d'interface actuellement intégrés.
-- Lecteur audio séquentiel avec plusieurs choix de récitateurs (flux à tester sur appareils réels).
-- Rubrique Explorer : espaces Hadiths, Histoire islamique, Connaissances, Quiz, Invocations, Personnalisation et entraînement à la récitation.
-- Premier quiz interactif et invocation coranique référencée (2:201).
-- Favoris de sourates, préférences et dernière sourate enregistrés localement dans le navigateur.
-- Export et restauration d'un fichier JSON de sauvegarde.
-- Navigation clavier et annonces de statut de base.
+## Fonctions présentes
+- Accueil responsive, identité AL NOUR et navigation.
+- Catalogue des 114 sourates, texte arabe, traductions selon les éditions disponibles et lecteur audio.
+- Sélecteur de langue d'interface et de contenu (ne garantit pas que chaque source possède une traduction dans les neuf langues).
+- Rubriques Hadiths, Histoire, Connaissances et Quiz alimentées par des API externes.
+- Cible de 500 entrées Hadiths, 500 fiches historiques, 500 fiches de connaissances et 500 questions.
+- Filtres, recherche, affichage progressif, attribution des sources et liens de licence.
+- Banque de quiz produite à partir des fiches de connaissances ; distracteurs privilégiant la même catégorie.
+- Cache local de sept jours après chargement complet des trois bibliothèques.
+- Favoris/préférences locales et export/restauration JSON.
 
-## Limites et prochaines étapes
-- La sauvegarde actuelle est locale à un navigateur/appareil : aucun compte ni synchronisation cloud n'est encore configuré.
-- Les rubriques Hadiths et Connaissances nécessitent une sélection de textes, références, vérification d'authenticité et validation éditoriale avant publication.
-- La chronologie historique affichée est introductive et doit être enrichie avec des sources.
-- Compléter la localisation de tous les éléments dynamiques dans les neuf langues.
-- Vérifier les identifiants des éditions de traduction et les flux audio en conditions réelles.
-- Ajouter phonétisation, pages détaillées, recherche avancée et gestion complète des favoris.
-- Développer l'entraînement vocal avec moteur spécialisé, sans présenter une analyse incertaine comme certaine.
-- Ajouter comptes, stockage distant chiffré/contrôlé et synchronisation multi-appareils.
-- Réaliser un audit VoiceOver, WCAG 2.2 AA, sécurité, tests automatisés et multi-navigateurs.
+## Vérifications et limites
+- Les index Islam Museum recensent 5 671 événements et 5 335 concepts bruts ; un contrôle API a identifié 712 événements et 949 concepts publiés répondant aux filtres actuels en français/anglais. Le code sélectionne au plus 500 fiches dans chaque catégorie.
+- Les textes HaditHub sont chargés par pages. Les traductions et classements dépendent des métadonnées disponibles dans le corpus ; ils ne sont pas tous présents pour chaque hadith/langue.
+- Les 500 questions sont des questions de repérage/compréhension générées à partir des titres et extraits ; elles ne sont pas encore relues individuellement par un spécialiste. Elles ne doivent pas être présentées comme des évaluations de connaissance religieuse.
+- Les données sont chargées depuis des services externes puis mises en cache localement ; elles ne sont pas encore livrées en JSON embarqué. Un premier chargement exige donc une connexion et la disponibilité des API.
+- L'accessibilité VoiceOver/WCAG, les flux audio, les traductions sur appareils réels et les interactions complètes restent à tester sur navigateurs et mobiles réels.
+- Aucun compte ni synchronisation cloud n'est configuré.
 
-## Limites explicites
-Cette branche est une prévisualisation. Les contenus signalés comme en préparation ne sont pas encore des bibliothèques complètes ni des avis religieux. Aucune mise en production ni fusion n'a été effectuée.
+## Déploiement
+Cette branche reste une prévisualisation. La production Netlify sur `main` n'a pas été modifiée et aucune fusion n'a été effectuée.
