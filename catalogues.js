@@ -29,7 +29,7 @@
       arabic:"Texte arabe", translation:"Traduction", noTranslation:"Aucune traduction disponible dans cette langue.",
       hadithReady:"hadiths chargés", historyReady:"fiches historiques chargées", knowledgeReady:"fiches de connaissances chargées",
       sourceNote:"Les fiches historiques et pédagogiques sont des résumés encyclopédiques Wikimedia. Elles doivent être lues avec leur source et ne remplacent pas une validation savante.",
-      wikiCredit:"Islam Museum · fiches publiées · données CC0 1.0, textes CC BY-SA 4.0. Ouvrez chaque fiche pour consulter ses références.",
+      wikiCredit:"Islam Museum · fiches publiées · données CC0 1.0, textes CC BY-SA 4.0. Ouvrez chaque fiche pour consulter ses références. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"Lancer 10 questions", next:"Question suivante", restart:"Recommencer", choose:"Choisissez la bonne réponse.",
       question:"À quel sujet renvoie cet extrait ?", correct:"Bonne réponse.", incorrect:"Ce n’est pas la bonne réponse.",
       explanation:"Explication et source", finish:"Quiz terminé", score:"Votre score", of:"sur", noData:"Aucune fiche chargée pour le moment.",
@@ -55,7 +55,7 @@
       arabic:"Arabic text", translation:"Translation", noTranslation:"No translation available in this language.",
       hadithReady:"hadiths loaded", historyReady:"history entries loaded", knowledgeReady:"knowledge entries loaded",
       sourceNote:"History and learning entries are Wikimedia encyclopedia summaries. Read each item with its source; they are not a substitute for scholarly review.",
-      wikiCredit:"Islam Museum · published entries · CC0 1.0 data, CC BY-SA 4.0 prose. Open each record for its references.",
+      wikiCredit:"Islam Museum · published entries · CC0 1.0 data, CC BY-SA 4.0 prose. Open each record for its references. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"Start 10 questions", next:"Next question", restart:"Start again", choose:"Choose the correct answer.",
       question:"Which topic does this excerpt describe?", correct:"Correct answer.", incorrect:"That is not the correct answer.",
       explanation:"Explanation and source", finish:"Quiz complete", score:"Your score", of:"out of", noData:"No entries loaded yet.",
@@ -81,7 +81,7 @@
       arabic:"Texto árabe", translation:"Traducción", noTranslation:"No hay traducción disponible en este idioma.",
       hadithReady:"hadices cargados", historyReady:"fichas históricas cargadas", knowledgeReady:"fichas de conocimientos cargadas",
       sourceNote:"Las fichas históricas y educativas son resúmenes enciclopédicos de Wikimedia. Deben consultarse con su fuente y no sustituyen una revisión académica.",
-      wikiCredit:"Islam Museum · fichas publicadas · datos CC0 1.0 y textos CC BY-SA 4.0. Abra cada ficha para consultar sus referencias.",
+      wikiCredit:"Islam Museum · fichas publicadas · datos CC0 1.0 y textos CC BY-SA 4.0. Abra cada ficha para consultar sus referencias. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"Iniciar 10 preguntas", next:"Siguiente pregunta", restart:"Volver a empezar", choose:"Elige la respuesta correcta.",
       question:"¿Qué tema describe este fragmento?", correct:"Respuesta correcta.", incorrect:"Esa no es la respuesta correcta.",
       explanation:"Explicación y fuente", finish:"Cuestionario terminado", score:"Tu puntuación", of:"de", noData:"Aún no se han cargado fichas.",
@@ -107,7 +107,7 @@
       arabic:"Arabischer Text", translation:"Übersetzung", noTranslation:"Keine Übersetzung in dieser Sprache verfügbar.",
       hadithReady:"Hadithe geladen", historyReady:"Geschichtseinträge geladen", knowledgeReady:"Wissenseinträge geladen",
       sourceNote:"Geschichts- und Wissenseinträge sind enzyklopädische Wikimedia-Zusammenfassungen. Bitte die jeweilige Quelle beachten; sie ersetzen keine fachwissenschaftliche Prüfung.",
-      wikiCredit:"Islam Museum · veröffentlichte Einträge · Daten CC0 1.0, Texte CC BY-SA 4.0. Öffnen Sie jeden Eintrag für Quellen.",
+      wikiCredit:"Islam Museum · veröffentlichte Einträge · Daten CC0 1.0, Texte CC BY-SA 4.0. Öffnen Sie jeden Eintrag für Quellen. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"10 Fragen starten", next:"Nächste Frage", restart:"Neu starten", choose:"Wähle die richtige Antwort.",
       question:"Welches Thema beschreibt dieser Auszug?", correct:"Richtige Antwort.", incorrect:"Das ist nicht die richtige Antwort.",
       explanation:"Erklärung und Quelle", finish:"Quiz beendet", score:"Dein Ergebnis", of:"von", noData:"Noch keine Einträge geladen.",
@@ -133,7 +133,7 @@
       arabic:"Texto árabe", translation:"Tradução", noTranslation:"Não existe tradução disponível neste idioma.",
       hadithReady:"hadiths carregados", historyReady:"fichas históricas carregadas", knowledgeReady:"fichas de conhecimento carregadas",
       sourceNote:"As fichas históricas e pedagógicas são resumos enciclopédicos da Wikimedia. Consulte a fonte; não substituem validação académica ou religiosa.",
-      wikiCredit:"Islam Museum · fichas publicadas · dados CC0 1.0 e textos CC BY-SA 4.0. Abra cada ficha para consultar as referências.",
+      wikiCredit:"Islam Museum · fichas publicadas · dados CC0 1.0 e textos CC BY-SA 4.0. Abra cada ficha para consultar as referências. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"Iniciar 10 perguntas", next:"Pergunta seguinte", restart:"Recomeçar", choose:"Escolha a resposta correta.",
       question:"Que tema é descrito neste excerto?", correct:"Resposta correta.", incorrect:"Essa não é a resposta correta.",
       explanation:"Explicação e fonte", finish:"Questionário concluído", score:"A sua pontuação", of:"de", noData:"Ainda não há fichas carregadas.",
@@ -159,7 +159,7 @@
       arabic:"Arapça metin", translation:"Çeviri", noTranslation:"Bu dilde çeviri bulunmuyor.",
       hadithReady:"hadis yüklendi", historyReady:"tarih kaydı yüklendi", knowledgeReady:"bilgi kartı yüklendi",
       sourceNote:"Tarih ve eğitim kayıtları Wikimedia ansiklopedi özetleridir. Kaynaklarıyla birlikte okunmalıdır; akademik veya dinî incelemenin yerini tutmaz.",
-      wikiCredit:"Islam Museum · yayımlanmış kayıtlar · CC0 1.0 veri, CC BY-SA 4.0 metin. Kaynaklar için kaydı açın.",
+      wikiCredit:"Islam Museum · yayımlanmış kayıtlar · CC0 1.0 veri, CC BY-SA 4.0 metin. Kaynaklar için kaydı açın. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"10 soruya başla", next:"Sonraki soru", restart:"Yeniden başla", choose:"Doğru cevabı seçin.",
       question:"Bu alıntı hangi konuyu anlatıyor?", correct:"Doğru cevap.", incorrect:"Bu doğru cevap değil.",
       explanation:"Açıklama ve kaynak", finish:"Test tamamlandı", score:"Puanınız", of:"/", noData:"Henüz kayıt yüklenmedi.",
@@ -185,7 +185,7 @@
       arabic:"Teks Arab", translation:"Terjemahan", noTranslation:"Terjemahan dalam bahasa ini tidak tersedia.",
       hadithReady:"hadis dimuat", historyReady:"entri sejarah dimuat", knowledgeReady:"entri pengetahuan dimuat",
       sourceNote:"Entri sejarah dan pembelajaran adalah ringkasan ensiklopedia Wikimedia. Baca bersama sumbernya; bukan pengganti telaah ilmiah atau keagamaan.",
-      wikiCredit:"Islam Museum · entri terbit · data CC0 1.0, teks CC BY-SA 4.0. Buka setiap entri untuk melihat sumber.",
+      wikiCredit:"Islam Museum · entri terbit · data CC0 1.0, teks CC BY-SA 4.0. Buka setiap entri untuk melihat sumber. · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"Mulai 10 pertanyaan", next:"Pertanyaan berikutnya", restart:"Ulangi", choose:"Pilih jawaban yang benar.",
       question:"Topik apa yang dijelaskan dalam kutipan ini?", correct:"Jawaban benar.", incorrect:"Jawaban tersebut belum benar.",
       explanation:"Penjelasan dan sumber", finish:"Kuis selesai", score:"Skor Anda", of:"dari", noData:"Belum ada entri yang dimuat.",
@@ -211,7 +211,7 @@
       arabic:"عربی متن", translation:"ترجمہ", noTranslation:"اس زبان میں ترجمہ دستیاب نہیں۔",
       hadithReady:"احادیث لوڈ ہوئیں", historyReady:"تاریخی اندراجات لوڈ ہوئے", knowledgeReady:"معلوماتی اندراجات لوڈ ہوئے",
       sourceNote:"تاریخی اور تعلیمی اندراجات Wikimedia کے دائرۃ المعارف کے خلاصے ہیں۔ انہیں اصل ماخذ کے ساتھ پڑھیں؛ یہ علمی یا دینی تحقیق کا متبادل نہیں۔",
-      wikiCredit:"Islam Museum · شائع شدہ اندراجات · ڈیٹا CC0 1.0، متن CC BY-SA 4.0۔ حوالوں کے لیے ہر اندراج کھولیں۔",
+      wikiCredit:"Islam Museum · شائع شدہ اندراجات · ڈیٹا CC0 1.0، متن CC BY-SA 4.0۔ حوالوں کے لیے ہر اندراج کھولیں۔ · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"10 سوال شروع کریں", next:"اگلا سوال", restart:"دوبارہ شروع کریں", choose:"درست جواب منتخب کریں۔",
       question:"یہ اقتباس کس موضوع کی وضاحت کرتا ہے؟", correct:"درست جواب۔", incorrect:"یہ درست جواب نہیں۔",
       explanation:"وضاحت اور ماخذ", finish:"کوئز مکمل", score:"آپ کا اسکور", of:"میں سے", noData:"ابھی کوئی اندراج لوڈ نہیں ہوا۔",
@@ -237,7 +237,7 @@
       arabic:"আরবি পাঠ", translation:"অনুবাদ", noTranslation:"এই ভাষায় অনুবাদ নেই।",
       hadithReady:"হাদিস লোড হয়েছে", historyReady:"ইতিহাসের নথি লোড হয়েছে", knowledgeReady:"জ্ঞানভিত্তিক নথি লোড হয়েছে",
       sourceNote:"ইতিহাস ও শিক্ষামূলক নথিগুলো Wikimedia বিশ্বকোষের সংক্ষিপ্তসার। মূল উৎসসহ পড়ুন; এগুলো গবেষণা বা ধর্মীয় পর্যালোচনার বিকল্প নয়।",
-      wikiCredit:"Islam Museum · প্রকাশিত তথ্য · ডেটা CC0 1.0, লেখা CC BY-SA 4.0। সূত্র দেখতে প্রতিটি তথ্য খুলুন।",
+      wikiCredit:"Islam Museum · প্রকাশিত তথ্য · ডেটা CC0 1.0, লেখা CC BY-SA 4.0। সূত্র দেখতে প্রতিটি তথ্য খুলুন। · metadata CC0 1.0; text CC BY-SA 4.0.",
       startQuiz:"১০টি প্রশ্ন শুরু করুন", next:"পরের প্রশ্ন", restart:"আবার শুরু করুন", choose:"সঠিক উত্তরটি বেছে নিন।",
       question:"এই অংশে কোন বিষয়টি বর্ণনা করা হয়েছে?", correct:"সঠিক উত্তর।", incorrect:"এটি সঠিক উত্তর নয়।",
       explanation:"ব্যাখ্যা ও উৎস", finish:"কুইজ শেষ", score:"আপনার স্কোর", of:"এর মধ্যে", noData:"এখনও কোনো নথি লোড হয়নি।",
@@ -604,7 +604,7 @@
           historyUrl:"",
           sourceLanguage:(raw.label && raw.label[preferred] && raw.summary && raw.summary[preferred]) ? preferred : (raw.label && raw.label.en && raw.summary && raw.summary.en ? "en" : "fr"),
           kind:kind,
-          category:(Array.isArray(raw.wings) && raw.wings[0]) || (Array.isArray(raw.regions) && raw.regions[0]) || (kind === "history" ? "history" : "knowledge")
+          category:kind === "history" ? classifyHistory({title:title,extract:extract}) : classifyKnowledge({title:title,extract:extract})
         });
         if (items.length >= MAX) break;
       }
@@ -620,11 +620,17 @@
     source.rel = "noopener noreferrer";
     links.append(source);
 
-    const licence = el("a","","CC BY-SA 4.0 · CC0 1.0");
-    licence.href = "https://islam.museum/en/developers/";
-    licence.target = "_blank";
-    licence.rel = "noopener noreferrer";
-    links.append(licence);
+    const dataLicence = el("a","","Metadata · CC0 1.0");
+    dataLicence.href = "https://creativecommons.org/publicdomain/zero/1.0/";
+    dataLicence.target = "_blank";
+    dataLicence.rel = "noopener noreferrer";
+    links.append(dataLicence);
+
+    const textLicence = el("a","","Text · CC BY-SA 4.0");
+    textLicence.href = "https://creativecommons.org/licenses/by-sa/4.0/";
+    textLicence.target = "_blank";
+    textLicence.rel = "noopener noreferrer";
+    links.append(textLicence);
     return links;
   }
 
@@ -633,7 +639,7 @@
     const heading = el("h3","",item.title);
     const excerpt = el("p","catalogue-extract",item.extract);
     const meta = el("p","status catalogue-meta-line",
-      categoryLabel(item.category) + " · " + (item.sourceLanguage || state.locale).toUpperCase() + " · Wikipedia / Wikimedia"
+      categoryLabel(item.category) + " · " + (item.sourceLanguage || state.locale).toUpperCase() + " · Islam Museum"
     );
     card.append(heading,excerpt,meta,createSourceLinks(item));
     return card;
