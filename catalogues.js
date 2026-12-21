@@ -522,7 +522,7 @@
       origin:"*"
     });
     const searchResponse = await throttledWikiFetch("https://" + lang + ".wikipedia.org/w/api.php?" + searchParams.toString());
-    if (!searchResponse || !searchResponse.ok) throw new Error("Islam Museum search HTTP " + (searchResponse && searchResponse.status));
+    if (!searchResponse || !searchResponse.ok) throw new Error("Wikimedia search HTTP " + (searchResponse && searchResponse.status));
     const searchPayload = await searchResponse.json();
     const rawPages = searchPayload && searchPayload.query && searchPayload.query.pages;
     const pages = Array.isArray(rawPages) ? rawPages : (rawPages ? Object.values(rawPages) : []);
